@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HKEX Stage 2A Scanner</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen p-4 md:p-8 font-sans">
+  <div class="max-w-6xl mx-auto">
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+      <div>
+        <h1 class="text-2xl font-bold text-white">HKEX Weinstein Stage 2A Dashboard</h1>
+        <p id="updatedAt" class="text-sm text-slate-400 mt-1">Loading data...</p>
+      </div>
+      <div class="flex gap-2">
+        <button onclick="setFilter('ALL')" class="px-3 py-1.5 rounded bg-slate-800 hover:bg-slate-700 text-sm">All</button>
+        <button onclick="setFilter('2A')" class="px-3 py-1.5 rounded bg-emerald-600 hover:bg-emerald-500 text-sm font-medium">Stage 2A Only</button>
+        <button onclick="exportExcel()" class="px-3 py-1.5 rounded bg-blue-600 hover:bg-blue-500 text-sm font-medium">Export Excel</button>
+      </div>
+    </div>
+
+    <div class="overflow-x-auto bg-slate-900 rounded-xl border border-slate-800 shadow-lg">
+      <table class="w-full text-left border-collapse">
+        <thead>
+          <tr class="border-b border-slate-800 text-slate-400 text-xs uppercase">
+            <th class="p-3">Ticker</th>
+            <th class="p-3">Stage</th>
+            <th class="p-3 text-right">Close (HKD)</th>
+            <th class="p-3 text-right">Change %</th>
+            <th class="p-3 text-right">Dist 150MA</th>
+            <th class="p-3 text-right">Vol Ratio</th>
+            <th class="p-3 text-right">Turnover (M)</th>
+            <th class="p-3 text-right">Mansfield RS</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody" class="divide-y divide-slate-800 text-sm"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    let allData = [];
+    let currentFilter = 'ALL';
+
+    async function loadData() {
+      const res = await fetch('./data.json?t=' + Date.now());
+      const json = await res.json();
+      allData = json.data;
+      document.getElementById('updatedAt').innerText = `Last Updated: ${json.updated_at} | Benchmark: ${json.benchmark}`;
+      renderTable();
+    }
+
+    function setFilter(mode) {
+      currentFilter = mode;
+      renderTable();
+    }
+
+    function renderTable() {
+      const tbody = document.getElementById('tableBody');
+      const filtered = currentFilter === '2A'
+        ? allData.filter(r => r.stage.startsWith('Stage 2A'))
+        : allData;
+
+      tbody.innerHTML = filtered.map(r => {
+        const chgColor = r.pct_chg >= 0 ? 'text-emerald-400' : 'text-rose-400';
+        const rsColor = r.mansfield_rs >= 0 ? 'text-emerald-400' : 'text-rose-400';
+        const badge = r.stage.startsWith('Stage 2A')
+          ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
+          : 'bg-slate-800 text-slate-300';
+        const tvCode = r.ticker.replace('.HK', '').replace(/^0+/, '');
+
+        return `
+          <tr class="hover:bg-slate-800/50 transition">
+            <td class="p-3 font-semibold">
+              <a href="https://www.tradingview.com/chart/?symbol=HKEX:${tvCode}" target="_blank" class="text-sky-400 hover:underline">${r.ticker}</a>
+            </td>
+            <td class="p-3"><span class="px-2 py-0.5 rounded text-xs ${badge}">${r.stage}</span></td>
+            <td class="p-3 text-right font-mono">${r.close.toFixed(2)}</td>
+            <td class="p-3 text-right font-mono ${chgColor}">${r.pct_chg > 0 ? '+' : ''}${r.pct_chg.toFixed(2)}%</td>
+            <td class="p-3 text-right font-mono">${r.dist_150 > 0 ? '+' : ''}${r.dist_150.toFixed(2)}%</td>
+            <td class="p-3 text-right font-mono">${r.vol_ratio.toFixed(2)}x</td>
+            <td class="p-3 text-right font-mono">$${r.turnover_m.toFixed(1)}M</td>
+            <td class="p-3 text-right font-mono ${rsColor}">${r.mansfield_rs > 0 ? '+' : ''}${r.mansfield_rs.toFixed(2)}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function exportExcel() {
+      const ws = XLSX.utils.json_to_sheet(allData);
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, ws, "Stage2A");
+      XLSX.writeFile(wb, "HKEX_Stage2A_Scan.xlsx");
+    }
+
+    loadData();
+  </script>
+</body>
+</html>
