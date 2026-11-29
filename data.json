@@ -1,0 +1,156 @@
+{
+  "updated_at": "2026-11-29 11:36 HKT",
+  "benchmark": "2800.HK",
+  "data": [
+    {
+      "ticker": "1810.HK",
+      "close": 27.8,
+      "pct_chg": 4.51,
+      "dist_150": 1.76,
+      "vol_ratio": 1.19,
+      "turnover_m": 5058.8,
+      "mansfield_rs": 4.59,
+      "stage": "Stage 1 (Basing)"
+    },
+    {
+      "ticker": "3690.HK",
+      "close": 67.85,
+      "pct_chg": 8.21,
+      "dist_150": -13.06,
+      "vol_ratio": 1.82,
+      "turnover_m": 4070.7,
+      "mansfield_rs": -7.05,
+      "stage": "Stage 3/4"
+    },
+    {
+      "ticker": "0981.HK",
+      "close": 53.4,
+      "pct_chg": 16.39,
+      "dist_150": -19.19,
+      "vol_ratio": 3.32,
+      "turnover_m": 13328.0,
+      "mansfield_rs": -10.82,
+      "stage": "Stage 3/4"
+    },
+    {
+      "ticker": "1686.HK",
+      "close": 4.22,
+      "pct_chg": 4.58,
+      "dist_150": -17.77,
+      "vol_ratio": 1.19,
+      "turnover_m": 16.8,
+      "mansfield_rs": -14.49,
+      "stage": "Stage 3/4"
+    },
+    {
+      "ticker": "0700.HK",
+      "close": 352.0,
+      "pct_chg": 3.23,
+      "dist_150": -19.19,
+      "vol_ratio": 1.41,
+      "turnover_m": 12528.7,
+      "mansfield_rs": -16.01,
+      "stage": "Stage 3/4"
+    },
+    {
+      "ticker": "0697.HK",
+      "close": 1.2,
+      "pct_chg": 5.26,
+      "dist_150": -18.59,
+      "vol_ratio": 1.64,
+      "turnover_m": 29.8,
+      "mansfield_rs": -16.2,
+      "stage": "Stage 3/4"
+    },
+    {
+      "ticker": "9988.HK",
+      "close": 88.3,
+      "pct_chg": 7.03,
+      "dist_150": -20.65,
+      "vol_ratio": 1.49,
+      "turnover_m": 10624.0,
+      "mansfield_rs": -18.11,
+      "stage": "Stage 3/4"
+    },
+    {
+      "ticker": "0020.HK",
+      "close": 1.09,
+      "pct_chg": 9.05,
+      "dist_150": -23.21,
+      "vol_ratio": 2.49,
+      "turnover_m": 956.8,
+      "mansfield_rs": -26.34,
+      "stage": "Stage 3/4"
+    },
+    {
+      "ticker": "1211.HK",
+      "close": 59.0,
+      "pct_chg": 3.69,
+      "dist_150": -29.09,
+      "vol_ratio": 2.28,
+      "turnover_m": 2930.2,
+      "mansfield_rs": -26.81,
+      "stage": "Stage 3/4"
+    },
+    {
+      "ticker": "9880.HK",
+      "close": 59.35,
+      "pct_chg": 10.73,
+      "dist_150": -31.58,
+      "vol_ratio": 2.08,
+      "turnover_m": 876.2,
+      "mansfield_rs": -30.56,
+      "stage": "Stage 3/4"
+    },
+    {
+      "ticker": "9888.HK",
+      "close": 62.65,
+      "pct_chg": 4.77,
+      "dist_150": -37.43,
+      "vol_ratio": 1.98,
+      "turnover_m": 1792.9,
+      "mansfield_rs": -35.31,
+      "stage": "Stage 3/4"
+    },
+    {
+      "ticker": "0522.HK",
+      "close": 86.7,
+      "pct_chg": 7.5,
+      "dist_150": -45.43,
+      "vol_ratio": 1.38,
+      "turnover_m": 413.0,
+      "mansfield_rs": -36.07,
+      "stage": "Stage 3/4"
+    },
+    {
+      "ticker": "9660.HK",
+      "close": 3.13,
+      "pct_chg": 10.21,
+      "dist_150": -32.82,
+      "vol_ratio": 1.92,
+      "turnover_m": 780.2,
+      "mansfield_rs": -36.84,
+      "stage": "Stage 3/4"
+    },
+    {
+      "ticker": "2533.HK",
+      "close": 5.43,
+      "pct_chg": 16.26,
+      "dist_150": -51.27,
+      "vol_ratio": 1.8,
+      "turnover_m": 49.8,
+      "mansfield_rs": -53.97,
+      "stage": "Stage 3/4"
+    },
+    {
+      "ticker": "9698.HK",
+      "close": 13.48,
+      "pct_chg": 10.67,
+      "dist_150": -55.74,
+      "vol_ratio": 1.84,
+      "turnover_m": 160.9,
+      "mansfield_rs": -55.91,
+      "stage": "Stage 3/4"
+    }
+  ]
+}
